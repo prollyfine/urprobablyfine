@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>You're probably fine.</title>
+<meta name="description" content="Enter your age. Receive statistics. Feel moderately better about the whole thing." />
+<style>
+  :root {
+    --paper: #faf7f0;
+    --card: #ffffff;
+    --ink: #24221c;
+    --ink-soft: #6b675c;
+    --ink-faint: #9b968a;
+    --line: #e4dfd3;
+    --fine: #0f6e56;
+    --fine-bg: #e1f5ee;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --paper: #1d1c19;
+      --card: #26241f;
+      --ink: #ece8dd;
+      --ink-soft: #a8a294;
+      --ink-faint: #7d786c;
+      --line: #3a372f;
+      --fine: #5dcaa5;
+      --fine-bg: #123a2e;
+    }
+  }
+  * { box-sizing: border-box; margin: 0; }
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    line-height: 1.6;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 3rem 1.25rem;
+    text-align: center;
+  }
+  .wordmark {
+    font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+    color: var(--ink-faint);
+    margin-bottom: 3rem;
+  }
+  h1 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-weight: 500;
+    font-size: clamp(2.2rem, 6vw, 3.2rem);
+    line-height: 1.15;
+    margin-bottom: 0.75rem;
+  }
+  .sub {
+    color: var(--ink-soft);
+    max-width: 26rem;
+    margin: 0 auto 2.5rem;
+  }
+  .controls {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 0.6rem;
+    flex-wrap: wrap;
+    margin-bottom: 0.75rem;
+  }
+  input[type="number"] {
+    width: 5.5rem;
+    padding: 0.55rem 0.5rem;
+    font-size: 1.15rem;
+    text-align: center;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: var(--card);
+    color: var(--ink);
+  }
+  input[type="number"]:focus { outline: 2px solid var(--fine); outline-offset: 1px; border-color: var(--fine); }
+  button {
+    font: inherit;
+    cursor: pointer;
+    border: 1px solid var(--line);
+    background: var(--card);
+    color: var(--ink);
+    border-radius: 8px;
+    padding: 0.55rem 1.1rem;
+    transition: border-color 0.15s, background 0.15s;
+  }
+  button:hover { border-color: var(--fine); }
+  button.primary { background: var(--fine); border-color: var(--fine); color: #fff; }
+  .sexrow {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 0.35rem;
+    margin-bottom: 3rem;
+    font-size: 0.78rem;
+    color: var(--ink-faint);
+    flex-wrap: wrap;
+  }
+  .sexrow button { font-size: 0.78rem; padding: 0.15rem 0.7rem; border-radius: 999px; }
+  .sexrow button.on { background: var(--fine-bg); border-color: var(--fine); color: var(--fine); }
+  .card {
+    max-width: 27rem;
+    width: 100%;
+    margin: 0 auto;
+    text-align: left;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 1.4rem 1.6rem;
+  }
+  .card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0.75rem;
+  }
+  .badge {
+    font-size: 0.72rem;
+    padding: 0.15rem 0.7rem;
+    border-radius: 999px;
+    background: var(--fine-bg);
+    color: var(--fine);
+  }
+  .stat {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 1.25rem;
+    line-height: 1.5;
+    margin-bottom: 1.1rem;
+  }
+  .stat em { font-style: normal; color: var(--fine); }
+  .card-actions { display: flex; justify-content: space-between; align-items: center; }
+  .card-actions button { font-size: 0.85rem; }
+  footer {
+    margin-top: 3rem;
+    font-size: 0.75rem;
+    color: var(--ink-faint);
+    max-width: 30rem;
+    line-height: 1.7;
+  }
+</style>
+</head>
+<body>
+
+  <p class="wordmark">urprobablyfine.com</p>
+
+  <h1>You're probably fine.</h1>
+  <p class="sub">Enter your age. Receive statistics. Feel moderately better about the whole thing.</p>
+
+  <div class="controls">
+    <input id="age" type="number" min="1" max="100" value="38" aria-label="Your age" />
+    <button id="go" class="primary">Go on then</button>
+  </div>
+
+  <div class="sexrow">
+    <span>Sex (helps the maths):</span>
+    <button data-s="f">Female</button>
+    <button data-s="m">Male</button>
+    <button data-s="x" class="on">Rather not say</button>
+  </div>
+
+  <div class="card">
+    <div class="card-top">
+      <span class="badge">Fact 1 of many</span>
+      <span aria-hidden="true" style="color: var(--ink-faint);">&#9728;</span>
+    </div>
+    <p class="stat" id="stat">On average, a 38-year-old in the UK has about <em>45 more summers</em> to get through. Bring sunscreen.</p>
+    <div class="card-actions">
+      <button id="another">Tell me another one</button>
+      <button aria-label="Share this stat">Share</button>
+    </div>
+  </div>
+
+  <footer>
+    Statistical fun, not medical advice. If something actually feels wrong, see a GP &mdash; they're also probably fine, but better qualified.<br />
+    Based on ONS national life tables, 2022&ndash;2024.<br />
+    <span style="opacity: 0.75;">(Mockup &mdash; numbers are ballpark; real ONS maths to follow.)</span>
+  </footer>
+
+<script>
+  // Illustrative approximations only — replaced by real ONS life-table JSON in the build.
+  const rem  = a => Math.max(2, Math.round(a < 25 ? 82 - a : a < 45 ? 83 - a * 1.05 : a < 65 ? 86 - a * 1.12 : 90 - a * 1.16));
+  const surv = a => a < 40 ? 99.9 : a < 50 ? 99.7 : a < 60 ? 99.4 : a < 70 ? 98.9 : a < 80 ? 97.6 : 94.0;
+
+  let idx = 0;
+  const facts = a => {
+    const r = rem(a), el = Math.max(1, Math.round(r / 5));
+    return [
+      `On average, a ${a}-year-old in the UK has about <em>${r} more summers</em> to get through. Bring sunscreen.`,
+      `Your odds of making it to this time next year: roughly <em>${surv(a)}%</em>. Better odds than most of your houseplants.`,
+      `You have around <em>${el} general elections</em> left to sit through. Condolences and congratulations.`,
+      `You have already survived the statistically dodgiest year of your life. It was <em>your first one</em>, and you handled it beautifully.`
+    ];
+  };
+
+  const show = () => {
+    const a = Math.min(100, Math.max(1, parseInt(document.getElementById('age').value) || 38));
+    const f = facts(a);
+    document.getElementById('stat').innerHTML = f[idx % f.length];
+    document.querySelector('.badge').textContent = `Fact ${(idx % f.length) + 1} of many`;
+  };
+
+  document.getElementById('go').addEventListener('click', () => { idx = 0; show(); });
+  document.getElementById('another').addEventListener('click', () => { idx++; show(); });
+  document.querySelectorAll('.sexrow button').forEach(b => b.addEventListener('click', () => {
+    document.querySelectorAll('.sexrow button').forEach(x => x.classList.remove('on'));
+    b.classList.add('on'); // Not wired to different tables yet — mockup only.
+  }));
+</script>
+</body>
+</html>
